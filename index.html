@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>🥌 큐트 컬링 랭킹</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', 'Apple SD Gothic Neo', sans-serif;
+      background: linear-gradient(180deg, #e0f2fe, #fdf2f8);
+      color: #0f172a;
+    }
+    header {
+      padding: 26px;
+      text-align: center;
+      font-size: 26px;
+      font-weight: 800;
+    }
+    .subtitle {
+      font-size: 14px;
+      opacity: 0.7;
+      margin-top: 6px;
+    }
+    .container {
+      padding: 16px;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+    .card {
+      background: white;
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th {
+      font-size: 13px;
+      color: #64748b;
+      padding-bottom: 12px;
+    }
+    td {
+      padding: 12px 6px;
+      text-align: center;
+      font-size: 16px;
+    }
+    tr:not(:last-child) {
+      border-bottom: 1px dashed #e5e7eb;
+    }
+    .rank {
+      font-size: 20px;
+      font-weight: 900;
+    }
+    .gold { color: #f59e0b; }
+    .silver { color: #64748b; }
+    .bronze { color: #d97706; }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      font-size: 16px;
+      text-align: center;
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+      background: #f8fafc;
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      opacity: 0.6;
+      margin: 18px 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    🥌 Curling Ranking
+    <div class="subtitle">승점 입력 → 자동 순위 정렬</div>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>순위</th>
+            <th>승점</th>
+          </tr>
+        </thead>
+        <tbody id="rankingBody">
+          <tr>
+            <td class="rank gold">1</td>
+            <td><input type="number" placeholder="승점" oninput="sortTable()" /></td>
+          </tr>
+          <tr>
+            <td class="rank silver">2</td>
+            <td><input type="number" placeholder="승점" oninput="sortTable()" /></td>
+          </tr>
+          <tr>
+            <td class="rank bronze">3</td>
+            <td><input type="number" placeholder="승점" oninput="sortTable()" /></td>
+          </tr>
+          <tr>
+            <td class="rank">4</td>
+            <td><input type="number" placeholder="승점" oninput="sortTable()" /></td>
+          </tr>
+          <tr>
+            <td class="rank">5</td>
+            <td><input type="number" placeholder="승점" oninput="sortTable()" /></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>
+    숫자만 입력하면 자동으로 높은 승점 순으로 정렬돼요 💗
+  </footer>
+
+<script>
+function sortTable() {
+  const tbody = document.getElementById('rankingBody');
+  const rows = Array.from(tbody.querySelectorAll('tr'));
+
+  rows.sort((a, b) => {
+    const aVal = parseInt(a.querySelector('input').value) || 0;
+    const bVal = parseInt(b.querySelector('input').value) || 0;
+    return bVal - aVal;
+  });
+
+  rows.forEach((row, index) => {
+    row.querySelector('.rank').textContent = index + 1;
+    row.querySelector('.rank').className = 'rank';
+    if (index === 0) row.querySelector('.rank').classList.add('gold');
+    if (index === 1) row.querySelector('.rank').classList.add('silver');
+    if (index === 2) row.querySelector('.rank').classList.add('bronze');
+    tbody.appendChild(row);
+  });
+}
+</script>
+
+</body>
+</html>
